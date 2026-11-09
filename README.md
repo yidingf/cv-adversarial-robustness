@@ -1,59 +1,93 @@
-# CV adversarial robustness: Yiding's midpoint handoff
+# Adversarial Robustness Evaluation — Midpoint
 
-This folder implements the shared evaluation infrastructure. No trained model or CIFAR-10 research result is included. `smoke` outputs, if present, only check software on synthetic images and a random toy model.
+Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-## Setup and software check
+**Current status:** All ten attack interfaces have passed a basic check using eight synthetic images and a temporary random model. No trained project model or real CIFAR-10 performance result is included yet.
 
-Python 3.10+ recommended; CPU supports the software check. Use CUDA for full attacks.
+## 1. Set up the environment
+
+Run these commands from this project folder (macOS/Linux):
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python evaluate.py --factory adapters:toy --model software_check --checkpoint-info 'random toy; no checkpoint' --smoke --attacks FGSM FFGSM BIM PGD EOTPGD MIFGSM TIFGSM APGD FAB --out results/smoke
-python summarize.py results/smoke --out output/smoke_summary --allow-smoke
 ```
 
-AutoAttack standard is expensive even on a tiny fixture and is checked separately. The smoke flag shortens standalone iterative attacks, but does NOT shorten AutoAttack's internal attacks. Neither mode produces research evidence. Dependencies are version ranged except TorchAttacks; preserve `pip freeze` from an actual shared evaluation environment before formal runs.
+If the environment is already installed, only run `source .venv/bin/activate`. CPU is sufficient for the basic check; full evaluation is intended for a GPU. `requirements-lock.txt` records the environment used during initial verification and may need adjustment for other platforms.
 
-## Team contract
-
-Each model owner provides a `module:function` factory returning a PyTorch module. Input: float RGB `[B,3,32,32]`, in `[0,1]`; output: `[B,10]` logits. The returned module includes its actual training normalization exactly once. Preprocessing must be inside the model so gradients traverse the whole pipeline. Do not detach inputs, use argmax, or disable gradients in forward. Difficult-to-differentiate operations require Yinuo's separately implemented BPDA adapter; this project does not implement BPDA.
-
-Document checkpoint source, architecture, training normalization and checkpoint SHA256. Do not use the toy factory as a baseline. No checkpoint-loading architecture is guessed here. CIFAR ResNet-18 variants differ from torchvision's ImageNet model. An adversarial RobustBench checkpoint may have a different backbone; agree the selection and record the difference before comparisons.
+## 2. Check all ten attacks
 
 ```bash
-python evaluate.py --factory adapters:standard --model standard_resnet18 --checkpoint-info 'SOURCE; SHA256; architecture; mean/std' --device cuda --out results/standard_resnet18
+python evaluate.py --factory adapters:toy --model practice_all --checkpoint-info "temporary test model" --smoke --out results/practice_all_attacks
 ```
 
-Omit `--attacks` for the ten-attack run. For a pilot, pass `--attacks FGSM PGD`; label it a pilot and compare only matching runs. All commands are run from this folder. Each output directory must be new to avoid overwrites. Failed runs lack `COMPLETE` and cannot enter summaries.
+Omitting `--attacks` runs all ten configured attacks: FGSM, FFGSM, BIM, PGD, EOT-PGD, MIFGSM, TIFGSM, APGD, FAB, and AutoAttack.
 
-## Frozen protocol draft
+`--smoke` uses eight synthetic images and reduces standalone iterative attack steps. It does not shorten AutoAttack's internal attacks. Labels come from the toy model's own predictions, so these accuracy values are only software checks, not research results.
 
-`config/protocol.json` is the single configuration. Seed 2026, attack subset 1,000 of the 10,000 CIFAR-10 test images, batch size 32, epsilon 8/255. CPU-generated seeded permutation fixes the same indices for all models; indices and configuration hash are saved. Clean accuracy uses all 10,000 images; subset clean accuracy is also recorded. Accuracies are fractions, runtime seconds (attack generation plus adversarial scoring, excluding full clean pass). Evaluation uses all subset images, never a different clean-correct subset per model. Robust correctness requires both a correct clean prediction and correct adversarial prediction.
+**Use a new output directory for each run.** If you already ran this command, keep the existing results or choose a different `--out` path.
 
-FGSM uses epsilon only; FFGSM alpha=10/255; BIM/MI-FGSM/TI-FGSM 20 steps; PGD/EOT-PGD 40 steps, alpha=2/255; EOT-PGD 10 gradient draws; APGD-CE and untargeted FAB 100 steps, 1 restart; AutoAttack uses TorchAttacks `standard`. TI-FGSM uses a Gaussian kernel of size 5 and disables input diversity. APGD/FAB use Linf explicitly. AutoAttack is an ensemble containing targeted subattacks; overall success means any incorrect class, consistent with an untargeted evaluation objective. This is a draft shared protocol, not a claim that attack convergence has been established.
-
-Prediction averages logits over `prediction_draws` (currently 1). For randomized wavelet defense, agree repeated prediction evaluation and sensitivity checks with Yinuo before formal runs; one draw is a preliminary convention, not a reliable estimate of stochastic robustness. Standard AutoAttack is not a complete adaptive evaluation for a randomized/non-differentiable defense. BPDA+EOT results and attack-strength sweeps remain required. Changing shared parameters or prediction draws requires all compared runs to be regenerated.
-
-## Output and aggregation
-
-Every run contains `metadata.json`, `summary.csv`, `per_image.csv`, and `COMPLETE`. Metadata includes source/checkpoint description, exact resolved protocol, package versions, indices, device and smoke flag. Summary has the eight requested fields plus subset accuracy, protocol hash and smoke marker. Per-image rows preserve clean/attack correctness and actual Linf distance. Invalid perturbations stop the run.
+## 3. Check aggregation and generate a table/plot
 
 ```bash
-python summarize.py results/standard_resnet18 results/adversarial_resnet18 results/wavelet_preprocessing --out output/final
+python verify_aggregation.py
+python summarize.py results/practice_all_attacks --out output/practice_all_summary --allow-smoke
 ```
 
-Aggregation validates matching protocols, indices, attack lists, complete rows and per-image totals. It emits `all_attacks.csv`, `main_table.csv`, `comparison.png`. Worst-case accuracy is the fraction correct on clean inputs AND on every evaluated attack for the same image; it is not the minimum of aggregate attack accuracies. Partial attack lists are marked by attacks_evaluated, and must not be described as ten-attack results. Smoke runs are rejected unless explicitly allowed.
+The first command checks the worst-case metric and rejection of incomplete or missing data. The second creates:
 
-## Next steps after midpoint
+- `all_attacks.csv`: results for each attack.
+- `main_table.csv`: model-level summary.
+- `comparison.png`: clean versus worst-case robust accuracy.
 
-1. Owners provide model factories and checkpoint metadata; verify normalization and clean accuracy.
-2. Run a shared small CIFAR pilot, verify bounds, gradients, runtime and attack-strength trends.
-3. Agree protocol and stochastic evaluation; preserve environment versions; run the fixed subset.
-4. Yinuo adds adaptive BPDA+EOT and well-defined ablation variants; export matching per-image outcomes. Clarify whether reconstruction means inverse wavelet transform or an extra module before removing it.
-5. Generate real tables/figures and replace pending entries in the group report.
+`--allow-smoke` explicitly permits software-check data. Omit it for real experiments. Summary output directories must also be new.
 
-## Official implementation reference
+## 4. Connect a real model — next stage
 
-https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html
+Each model owner adds a loading function to `adapters.py` (or another importable module). The returned PyTorch model must:
+
+- Accept raw RGB images shaped `[B, 3, 32, 32]` in `[0,1]`.
+- Return ten class logits shaped `[B,10]`.
+- Include the checkpoint's actual normalization exactly once.
+- Include any preprocessing inside the model, with gradients available for attacks.
+
+Record the checkpoint source, SHA256, architecture, and normalization. BPDA+EOT and wavelet ablations are separate work and are not implemented here.
+
+After implementing a function such as `standard()`, a full evaluation would use:
+
+```bash
+python evaluate.py --factory adapters:standard --model standard_resnet18 --checkpoint-info "SOURCE; SHA256; architecture; normalization" --device cuda --out results/standard_resnet18
+```
+
+This example requires an actual model-loading function and checkpoint; neither is provided yet. Without `--smoke`, the evaluator loads/downloads CIFAR-10. Use `--attacks FGSM PGD` to select only those attacks for a pilot.
+
+## 5. Shared settings and results
+
+`config/protocol.json` contains the **draft shared protocol**: seed 2026, 1,000 attack-test images, batch size 32, and an L-infinity budget of 8/255. Clean accuracy uses all 10,000 test images; subset clean accuracy is also saved. Agree on settings before formal runs, including repeated prediction evaluation for randomized defenses. Compare runs with matching configurations, sample indices, and attack lists.
+
+Each completed run saves:
+
+| File | Contents |
+| --- | --- |
+| `metadata.json` | Configuration, sample indices, model description, and software versions |
+| `summary.csv` | Per-attack accuracy and runtime |
+| `per_image.csv` | Per-image clean/attack outcomes and perturbation size |
+| `COMPLETE` | Marker that all requested attacks finished |
+
+Accuracies are fractions from 0 to 1; runtime is in seconds for attack generation and adversarial scoring. Worst-case accuracy counts images that are correct on clean inputs and remain correct under every evaluated attack.
+
+Model owners should return the **complete result directory**, not just the summary CSV. Once real results are available:
+
+```bash
+python summarize.py results/standard_resnet18 results/adversarial_resnet18 results/wavelet_preprocessing --out output/three_model_comparison
+```
+
+Standard attacks alone do not establish robustness for randomized or non-differentiable defenses; adaptive evaluation remains necessary.
+
+## Group draft and progress
+
+- `docs/group_midpoint_draft.txt`: editable group report draft.
+- `docs/Yiding_midpoint_progress.txt`: Yiding's completed work and next steps.
+
+[TorchAttacks documentation](https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html)
