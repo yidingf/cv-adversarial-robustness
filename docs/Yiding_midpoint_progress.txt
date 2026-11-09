@@ -1,0 +1,27 @@
+Yiding Feng - Midpoint Contribution
+
+Completed
+- Implemented the initial shared evaluation framework and model interface.
+- Centralized configurations for the ten proposed attacks in a single protocol file.
+- Implemented fixed-seed test-subset selection and recording of sample indices.
+- Defined standardized summary CSV, per-image CSV, and run metadata outputs.
+- Implemented aggregation, per-image worst-case accuracy, and table/plot generation.
+
+Validation
+- All ten attack interfaces completed a basic end-to-end check on eight synthetic images using a temporary random model.
+- Standalone iterative attacks used reduced iterations in this check.
+- Verified the per-image worst-case metric and rejection of incomplete/missing results and unapproved smoke data.
+- These checks validate software execution, not CIFAR-10 performance or attack convergence.
+
+Pending model-owner results
+- Integrate actual trained models and verify normalization with their owners.
+- Pilot the draft settings on CIFAR-10 before finalizing the shared protocol.
+- Collect standardized results from the three model owners.
+- Generate real comparison tables and figures once results are available.
+
+Midpoint handoff
+- Group draft: docs/group_midpoint_draft.txt (editable), output/midpoint_checkin.pdf.
+- Shared code: evaluate.py, adapters.py, summarize.py, config/protocol.json.
+- Instructions and dependencies: README.md, requirements.txt, requirements-lock.txt.
+- Model owners provide factories/checkpoints and return complete result directories.
+- Do not report results/smoke as experimental performance.

@@ -1,0 +1,45 @@
+PROJECT MIDPOINT CHECK-IN - GROUP WORKING DRAFT
+Evaluating Wavelet-Based Preprocessing for Adversarial Robustness
+Hanbing Jiang | Liam Wang | Yiding Feng | Yinuo Sheng
+
+Working draft for group revision. Model-specific progress should be updated by the responsible members.
+
+1. Introduction
+- Goal: Investigate whether wavelet-based input preprocessing improves the trade-off between clean accuracy and adversarial robustness on CIFAR-10.
+- Background: Gradient-based attacks such as FGSM and PGD demonstrate the vulnerability of image classifiers [1,2]. Adversarial training and spectral preprocessing offer different approaches to improving robustness [2,7].
+- Prior work shows that preprocessing can obscure gradients and create misleading robustness estimates [4]. Our comparison will therefore include attacks that account for the complete defense pipeline.
+- We plan to compare standard training, adversarial training, and wavelet preprocessing under a shared evaluation protocol.
+
+2. Methods
+- Data and models: Use CIFAR-10 and compare a standard classifier, an adversarially trained classifier, and a classifier with wavelet preprocessing. We aim to use ResNet-18 where feasible and will document differences in the selected checkpoints.
+- Evaluation: Use a shared test subset, fixed random seeds, consistent input handling, and an L-infinity perturbation budget of 8/255. Measure clean accuracy, attack-specific robust accuracy, and worst-case robust accuracy.
+- Software: Implement the shared framework in PyTorch, using TorchAttacks for FGSM, FFGSM, BIM, PGD, EOT-PGD, MI-FGSM, TI-FGSM, APGD, FAB, and AutoAttack [5,8]. Attack settings will be shared across models.
+- Completed infrastructure: Yiding has implemented the initial model interface, centralized attack configuration, reproducible sample selection, standardized result export, and aggregation/plotting scripts. The framework saves both summary statistics and per-image outcomes.
+- Model-specific work: Each model owner will provide the corresponding model implementation and checkpoint information. Wavelet-specific evaluation will include BPDA+EOT and component ablations. Members will update this draft with their own implementation details and progress.
+
+3. Results and Planned Analyses
+- Current status: No trained-model CIFAR-10 results are available yet. The shared framework has completed a basic software check using synthetic images and a temporary model, including execution of all ten attack interfaces and result export. These checks are not evidence of model robustness.
+- Planned main table: Compare the three models using clean accuracy, robust accuracy under the evaluated attacks, and worst-case robust accuracy. Numerical entries will be added after model integration and evaluation.
+- Planned figures: Plot the clean-robust accuracy trade-off and compare robustness across attacks. A separate table or figure will summarize the wavelet ablations and ordinary versus adaptive attack results.
+- Aggregation: Use per-image outcomes to determine whether any evaluated attack succeeds on each image. Automatically generate combined tables and figures from standardized result files.
+- Plan to obtain results: Integrate models, verify normalization and clean accuracy, run a small shared pilot, finalize the common settings, and collect comparable evaluations from the model owners.
+
+4. Discussion
+- 4.1 Performance trade-offs: Summarize the measured clean and robust accuracy once results are available. Discuss whether preprocessing offers a useful trade-off relative to standard and adversarial training.
+- 4.2 Comparison with prior work: Relate the findings to adversarial training and spectral preprocessing [2,7]. Examine whether any apparent robustness persists under adaptive attacks, following prior concerns about obfuscated gradients [4].
+- 4.3 Limitations and future work: Discuss dataset scope, checkpoint differences, computational limits, and attack strength. Potential extensions include additional datasets, perturbation budgets, and combining preprocessing with adversarial training.
+
+5. Conclusion
+- The current milestone is a shared evaluation framework and an agreed direction for comparing the three approaches.
+- At this stage, we cannot conclude whether wavelet preprocessing improves robustness. Our final conclusion will be based on comparable experiments, including adaptive evaluation.
+- Next steps are model integration, pilot validation, and collection of results. Each group member will revise the relevant parts of this draft as their work progresses.
+
+References
+[1] Goodfellow, Shlens, and Szegedy. Explaining and Harnessing Adversarial Examples. ICLR, 2015.
+[2] Madry et al. Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR, 2018.
+[3] Ilyas et al. Adversarial Examples Are Not Bugs, They Are Features. NeurIPS, 2019.
+[4] Athalye, Carlini, and Wagner. Obfuscated Gradients Give a False Sense of Security. ICML, 2018.
+[5] Croce and Hein. Reliable Evaluation of Adversarial Robustness with an Ensemble of Diverse Parameter-Free Attacks. ICML, 2020.
+[6] Croce et al. RobustBench: A Standardized Adversarial Robustness Benchmark. NeurIPS Datasets and Benchmarks, 2021.
+[7] Diallo and Patras. Sabre: Cutting through Adversarial Noise with Adaptive Spectral Filtering and Input Reconstruction. IEEE S&P, 2024. (Reference retained from the proposal.)
+[8] TorchAttacks documentation: https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html
