@@ -2,7 +2,7 @@
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** All ten attack interfaces have passed a basic check using eight synthetic images and a temporary random model. No trained project model or real CIFAR-10 performance result is included yet.
+**Current status:** All ten attack interfaces have passed a basic check using eight synthetic images and a temporary random model. The shared evaluator is at the smoke-check stage. The separate [SABRE midpoint pilot](pilots/sabre_corruptions/README.md) contains trained-model results for clean images and two common corruptions.
 
 ## 1. Set up the environment
 
@@ -89,5 +89,6 @@ Standard attacks alone do not establish robustness for randomized or non-differe
 
 - `docs/group_midpoint_draft.txt`: editable group report draft.
 - `docs/Yiding_midpoint_progress.txt`: Yiding's completed work and next steps.
+- [SABRE midpoint report section](docs/Yinuo_midpoint_progress.md): Yinuo's CIFAR-10 pilot and component ablations.
 
 [TorchAttacks documentation](https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html)
