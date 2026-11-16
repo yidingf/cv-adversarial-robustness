@@ -1,0 +1,4 @@
+condition,correct,total,accuracy
+clean,472,500,0.944
+gaussian_noise,277,500,0.554
+gaussian_blur,408,500,0.816
