@@ -1,0 +1,34 @@
+Yiding's presentation section
+Suggested duration approximately two minutes, subject to the group's presentation allocation.
+Use the two content slides in Yiding_presentation.pptx inside the group deck. Its opening page identifies this section when viewed separately.
+
+Slide 1 - Shared evaluation protocol
+
+My part of the project was to build a shared evaluation framework so that each model uses the same test conditions. We evaluate clean accuracy on all ten thousand CIFAR-10 test images. For adversarial evaluation, a fixed seed selects the same one thousand images for every model. The perturbation budget is eight over two hundred fifty-five under the L-infinity norm.
+
+The model owners connect their classifiers through a common interface, and our configuration defines all ten attacks centrally. Each run saves the configuration and test indices together with summary and per-image results. Before aggregation, I check that these records match the shared protocol and that every expected attack-image pair is present.
+
+Slide 2 - Combining attacks changes the measured worst case
+
+For worst-case robust accuracy, an image must be correct on its clean input and remain correct under every evaluated attack. This requires keeping per-image outcomes, because different attacks may break different images.
+
+I checked this using Liam's submitted adversarially trained model. On the attack subset, clean accuracy is eighty point three percent. PGD accuracy is sixty percent, and AutoAttack accuracy is fifty-four point eight percent. Combining all ten attacks gives fifty-four point six percent. FAB breaks two images that survived AutoAttack, accounting for the difference.
+
+These numbers come from recomputing the saved records. The remaining model submissions will use the same intake procedure before we generate the final comparison.
+
+Possible questions
+
+Why keep per-image results?
+Different attacks can succeed on different images. The across-attack intersection accounts for all observed failures.
+
+Why is full clean accuracy 80.23% but subset clean accuracy 80.30%?
+They use different denominators, ten thousand images and the fixed one-thousand-image attack subset.
+
+Does 54.6% prove the model is robust to all possible attacks?
+It reports the surviving fraction under our configured attack suite and budget.
+
+What remains for Yiding?
+Receive and validate the standard/SABRE result directories, then rerun the prepared aggregation to complete the three-model table and plot.
+
+What can be checked from CSV alone?
+Coverage, parameter metadata, recorded distances, correctness logic and aggregate arithmetic. Independent rerunning needs the original model assets and input/output tensors.
