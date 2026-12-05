@@ -2,7 +2,7 @@
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** All ten attack interfaces have passed a basic check using eight synthetic images and a temporary random model. The shared evaluator is at the smoke-check stage. The separate [SABRE midpoint pilot](pilots/sabre_corruptions/README.md) contains trained-model results for clean images and two common corruptions.
+**Current status:** The adversarially trained baseline has a submitted ten-attack run whose saved records pass numerical validation. Standard and SABRE shared-protocol adversarial deliveries remain pending. The separate [SABRE midpoint pilot](pilots/sabre_corruptions/README.md) contains clean and common-corruption results.
 
 ## 1. Set up the environment
 
