@@ -92,3 +92,19 @@ Standard attacks alone do not establish robustness for randomized or non-differe
 - [SABRE midpoint report section](docs/Yinuo_midpoint_progress.md): Yinuo's CIFAR-10 pilot and component ablations.
 
 [TorchAttacks documentation](https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html)
+
+## Final result intake and Yiding's report material
+
+`scripts/finalize_results.py` validates real-data submissions before generating tables and charts. It checks the shared protocol, seeded image selection, complete per-image records, labels, perturbation values, and summary arithmetic. Original result files remain the evidence source.
+
+```bash
+python scripts/finalize_results.py results/standard_resnet18 deliverables/liam_adversarial_resnet18/run results/wavelet_preprocessing --out output/three_model_final
+```
+
+Provide the actual three run-directory paths and choose a new output directory. A single available model can also be processed by supplying only its run directory. `validation.json` records how many model submissions were received. Confirm their checkpoint identities cover the intended standard, adversarially trained and SABRE roles. Adaptive attack and ablation results use their own experimental settings and should accompany the shared comparison.
+
+The output includes `main_table.csv`, `main_table_percent.csv`, `all_attacks.csv`, `attack_comparison.png`, `comparison.png`, and `validation.json`.
+
+`docs/yiding_final/` contains Yiding's report text, speaker script and handoff instructions. The report text explains the shared methods and the already-verified AT results. Full-test clean accuracy remains owner-reported in the current evidence.
+
+Validation regression checks run with `python -m unittest discover -s tests -v`.
