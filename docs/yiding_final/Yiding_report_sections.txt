@@ -1,0 +1,38 @@
+Yiding Feng - report sections ready for group assembly
+
+Shared evaluation protocol
+
+We implemented a common PyTorch evaluation interface to compare image classifiers on CIFAR-10. Each model adapter accepts raw RGB tensors in [0,1] with shape B by 3 by 32 by 32 and returns ten class logits. The adapter applies the checkpoint's training normalization internally. Keeping preprocessing inside the model allows attacks to operate on the complete classifier pipeline.
+
+The protocol specifies clean evaluation on all 10,000 official test images. Adversarial evaluation uses 1,000 images selected by a seeded CPU permutation with seed 2026. Each model uses the same ordered indices and a batch size of 32. Attacks seek untargeted misclassification within an L-infinity budget of 8/255, enforced relative to the original image in raw pixel space. The current shared prediction rule uses a single forward draw. The randomized SABRE evaluation requires the model owner to document its prediction rule and adaptive gradient estimation.
+
+We centrally configure ten TorchAttacks interfaces: FGSM, FFGSM, BIM, PGD, EOT-PGD, MI-FGSM, TI-FGSM, APGD, FAB, and AutoAttack. BIM, MI-FGSM, and TI-FGSM use 20 iterations. PGD and EOT-PGD use 40 iterations with step size 2/255 and random initialization. EOT-PGD uses ten gradient draws. APGD uses cross-entropy loss, while APGD and FAB each use 100 iterations and one restart under the L-infinity norm. AutoAttack uses the library's standard ensemble. Its targeted components serve the overall untargeted evaluation objective by seeking any incorrect class.
+
+Metrics and result validation
+
+For image i, let c_i indicate a correct clean prediction and a_ik indicate a correct prediction under attack k. Attack-specific robust accuracy is the mean of c_i times a_ik over all evaluation images. Across-attack worst-case accuracy is the mean of c_i times the product of a_ik over the evaluated attacks. This directly combines per-image attack outcomes, including attacks that succeed on different images.
+
+Each model owner submits summary.csv, per_image.csv, metadata.json and a completion marker. Metadata records the model description, full attack configuration, sample indices, software versions and device. The evaluator records maximum perturbation distance and checks image range, finite values and the perturbation budget. Runtime includes attack generation and adversarial scoring.
+
+Our intake procedure checks the saved protocol against the shared configuration and recomputes its hash. It verifies seeded sample selection, complete attack-image coverage, model names, class labels, binary correctness flags and consistent clean outcomes across attacks. It recomputes robust accuracy from the per-image records and checks recorded perturbation distances. When combining models, it also checks that image labels match across submissions. Attack execution order may differ while the evaluated attack set remains the same.
+
+Verified adversarial-baseline result
+
+The supplied Addepalli2021Towards_RN18 run contains 10,000 attack-image records covering ten attacks on the fixed 1,000-image subset. All numerical intake checks passed. The subset clean accuracy is 803/1,000, or 80.30%. The model owner reports 80.23% clean accuracy on the full 10,000-image test set. PGD accuracy is 60.0%, AutoAttack accuracy is 54.8%, and the across-attack worst-case accuracy is 54.6%.
+
+FAB succeeds on test images 2776 and 9551, which remain correct under AutoAttack. Including these outcomes reduces robust accuracy by 0.2 percentage points relative to AutoAttack alone. The difference supports retaining per-image outcomes when aggregating attack evidence.
+
+The audit verifies consistency of submitted records. The saved delivery contains no adversarial tensors for independent perturbation recomputation and no full-test clean prediction file. Checkpoint source and digest are documented by the owner. The shared three-model comparison can be completed once the standard and SABRE submissions arrive.
+
+Figure caption
+
+Adversarial accuracy for Addepalli2021Towards_RN18 under ten attacks, evaluated on the shared 1,000-image CIFAR-10 subset at L-infinity budget 8/255. The dashed line marks the per-image intersection across all attacks, 54.6%. The clean accuracy of this subset is 80.3%. Source: Liam's delivered per-image outcomes, independently aggregated at repository commit 1d773c59d90b822057295f3e48834f266b3ce382.
+
+Yiding's contribution statement
+
+Yiding Feng implemented the shared evaluation framework, centralized attack settings, fixed-seed test-subset selection and standardized output schema. He implemented result intake and per-image aggregation, audited the delivered adversarial-model records, reproduced existing pilot summaries and generated the evidence tables and figures. He prepared the shared-protocol, metric and result-validation sections and his presentation material.
+
+Sources
+https://github.com/yidingf/cv-adversarial-robustness/blob/1d773c59d90b822057295f3e48834f266b3ce382/config/protocol.json
+https://github.com/yidingf/cv-adversarial-robustness/tree/1d773c59d90b822057295f3e48834f266b3ce382/deliverables/liam_adversarial_resnet18
+https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html
