@@ -6,6 +6,9 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import shutil
+import subprocess
+import sys
 import unittest
 
 import torch
@@ -43,6 +46,30 @@ class IntakeTests(unittest.TestCase):
     def test_attack_order_is_irrelevant(self):
         metadata, labels = module.audit_run(self.folder,self.protocol)
         self.assertEqual(set(labels),set(self.indices))
+
+    def test_original_aggregation_accepts_different_attack_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first, second = root/'first', root/'second'
+            shutil.copytree(self.folder, first)
+            shutil.copytree(self.folder, second)
+            metadata = json.loads((second/'metadata.json').read_text())
+            metadata['model'] = 'second_synthetic_fixture'
+            metadata['attacks'] = list(reversed(metadata['attacks']))
+            (second/'metadata.json').write_text(json.dumps(metadata))
+            for filename in ['summary.csv', 'per_image.csv']:
+                with (second/filename).open(newline='') as stream:
+                    rows = list(csv.DictReader(stream))
+                for row in rows:
+                    row['model'] = metadata['model']
+                with (second/filename).open('w', newline='') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                    writer.writeheader()
+                    writer.writerows(rows)
+            result = subprocess.run([sys.executable, str(ROOT/'summarize.py'), str(first), str(second), '--out', str(root/'combined')], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (root/'combined/main_table.csv').open() as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))), 2)
 
     def test_inconsistent_robust_flag_is_rejected(self):
         self.records[0]['robust_correct'] = 1-self.records[0]['robust_correct']
