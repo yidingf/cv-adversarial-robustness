@@ -1,0 +1,18 @@
+{
+  "protocol_version": "midpoint-v1",
+  "dataset": "CIFAR10", "seed": 2026, "num_samples": 64,
+  "batch_size": 32, "epsilon": 0.03137254901960784,
+  "prediction_draws": 1,
+  "attacks": {
+    "FGSM": {},
+    "FFGSM": {"alpha": 0.0392156862745098},
+    "BIM": {"alpha": 0.00784313725490196, "steps": 20},
+    "PGD": {"alpha": 0.00784313725490196, "steps": 40, "random_start": true},
+    "EOTPGD": {"alpha": 0.00784313725490196, "steps": 40, "eot_iter": 10, "random_start": true},
+    "MIFGSM": {"alpha": 0.00784313725490196, "steps": 20, "decay": 1.0},
+    "TIFGSM": {"alpha": 0.00784313725490196, "steps": 20, "decay": 1.0, "kernel_name": "gaussian", "len_kernel": 5, "nsig": 3, "resize_rate": 0.9, "diversity_prob": 0.0, "random_start": false},
+    "APGD": {"norm": "Linf", "steps": 100, "n_restarts": 1, "loss": "ce", "eot_iter": 1},
+    "FAB": {"norm": "Linf", "steps": 100, "n_restarts": 1, "multi_targeted": false, "n_classes": 10},
+    "AutoAttack": {"norm": "Linf", "version": "standard", "n_classes": 10}
+  }
+}
