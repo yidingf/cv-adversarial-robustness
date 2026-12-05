@@ -1,0 +1,2 @@
+model,clean_accuracy,subset_clean_accuracy,PGD,AutoAttack,worst_case_accuracy,attacks_evaluated,smoke
+adversarial_resnet18,0.8023,0.803,0.6,0.548,0.546,10,False
