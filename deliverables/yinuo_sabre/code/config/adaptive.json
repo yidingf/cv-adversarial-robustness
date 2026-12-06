@@ -1,0 +1,28 @@
+{
+  "protocol_version": "sabre-adaptive-v1",
+  "dataset": "CIFAR10",
+  "seed": 2026,
+  "num_samples": 1000,
+  "batch_size": 32,
+  "epsilon": 0.03137254901960784,
+  "prediction_draws": 1,
+  "attacks": {
+    "PGD": {
+      "alpha": 0.00784313725490196,
+      "steps": 40,
+      "random_start": true
+    },
+    "EOTPGD": {
+      "alpha": 0.00784313725490196,
+      "steps": 40,
+      "eot_iter": 10,
+      "random_start": true
+    },
+    "BPDAEOT": {
+      "alpha": 0.00784313725490196,
+      "steps": 40,
+      "eot_iter": 10,
+      "random_start": true
+    }
+  }
+}

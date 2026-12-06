@@ -1,0 +1,5 @@
+model,clean_accuracy_percent,gaussian_noise_accuracy_percent,gaussian_blur_accuracy_percent
+standard_resnet18,93.07,52.99,79.58
+at_resnet18_addepalli2022efficient,85.71,80.69,78.79
+at_resnet18_addepalli2021towards,80.24,76.64,73.49
+sabre_full,92.73,79.35,70.66
