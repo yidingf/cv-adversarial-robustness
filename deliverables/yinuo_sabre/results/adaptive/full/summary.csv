@@ -1,0 +1,2 @@
+model,attack,epsilon,num_samples,clean_accuracy,subset_clean_accuracy,robust_accuracy,random_seed,runtime,protocol_hash,smoke
+wavelet_preprocessing,BPDAEOT,0.03137254901960784,1000,0.9273,0.932,0.932,2026,750.4013710450381,af0396da2f3024767263f478627254749052c6f029232be57f8eaeb5fc44ea4d,False

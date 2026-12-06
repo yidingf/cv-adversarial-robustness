@@ -1,0 +1,246 @@
+{
+  "sample_count": 10000,
+  "samples_per_class": 1000,
+  "seeds": [
+    17,
+    83
+  ],
+  "label_source_type": "official_cifar10_test_batch",
+  "labels_sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+  "bootstrap_replicates": 4000,
+  "bootstrap_seed": 913,
+  "bootstrap_unit": "paired test image within class, defense seeds and inputs held fixed",
+  "conditions": {
+    "clean": {
+      "sabre_full": {
+        "correct_by_seed": [
+          9271,
+          9275
+        ],
+        "accuracy_percent_by_seed": [
+          92.71,
+          92.75
+        ],
+        "accuracy_percent": 92.73
+      },
+      "sabre_no_randomization": {
+        "correct_by_seed": [
+          9271,
+          9271
+        ],
+        "accuracy_percent_by_seed": [
+          92.71,
+          92.71
+        ],
+        "accuracy_percent": 92.71000000000001,
+        "full_minus_model_pp": 0.02,
+        "paired_bootstrap_95_ci_pp": [
+          -0.05,
+          0.09
+        ]
+      },
+      "sabre_no_coefficient_filter": {
+        "correct_by_seed": [
+          9275,
+          9269
+        ],
+        "accuracy_percent_by_seed": [
+          92.75,
+          92.69
+        ],
+        "accuracy_percent": 92.72,
+        "full_minus_model_pp": 0.01,
+        "paired_bootstrap_95_ci_pp": [
+          -0.09,
+          0.105
+        ]
+      },
+      "sabre_no_reconstruction": {
+        "correct_by_seed": [
+          8718,
+          8710
+        ],
+        "accuracy_percent_by_seed": [
+          87.18,
+          87.1
+        ],
+        "accuracy_percent": 87.14,
+        "full_minus_model_pp": 5.59,
+        "paired_bootstrap_95_ci_pp": [
+          5.025,
+          6.140000000000001
+        ]
+      },
+      "at_resnet18": {
+        "correct_by_seed": [
+          8571,
+          8571
+        ],
+        "accuracy_percent_by_seed": [
+          85.71,
+          85.71
+        ],
+        "accuracy_percent": 85.71000000000001,
+        "full_minus_model_pp": 7.0200000000000005,
+        "paired_bootstrap_95_ci_pp": [
+          6.3,
+          7.72
+        ]
+      }
+    },
+    "gaussian_noise": {
+      "sabre_full": {
+        "correct_by_seed": [
+          7940,
+          7930
+        ],
+        "accuracy_percent_by_seed": [
+          79.4,
+          79.3
+        ],
+        "accuracy_percent": 79.35000000000001
+      },
+      "sabre_no_randomization": {
+        "correct_by_seed": [
+          7926,
+          7926
+        ],
+        "accuracy_percent_by_seed": [
+          79.26,
+          79.26
+        ],
+        "accuracy_percent": 79.26,
+        "full_minus_model_pp": 0.09,
+        "paired_bootstrap_95_ci_pp": [
+          0.0,
+          0.18
+        ]
+      },
+      "sabre_no_coefficient_filter": {
+        "correct_by_seed": [
+          7946,
+          7945
+        ],
+        "accuracy_percent_by_seed": [
+          79.46,
+          79.45
+        ],
+        "accuracy_percent": 79.455,
+        "full_minus_model_pp": -0.105,
+        "paired_bootstrap_95_ci_pp": [
+          -0.275,
+          0.055
+        ]
+      },
+      "sabre_no_reconstruction": {
+        "correct_by_seed": [
+          7245,
+          7240
+        ],
+        "accuracy_percent_by_seed": [
+          72.45,
+          72.4
+        ],
+        "accuracy_percent": 72.425,
+        "full_minus_model_pp": 6.925,
+        "paired_bootstrap_95_ci_pp": [
+          6.15,
+          7.655
+        ]
+      },
+      "at_resnet18": {
+        "correct_by_seed": [
+          8069,
+          8069
+        ],
+        "accuracy_percent_by_seed": [
+          80.69,
+          80.69
+        ],
+        "accuracy_percent": 80.69,
+        "full_minus_model_pp": -1.34,
+        "paired_bootstrap_95_ci_pp": [
+          -2.1550000000000002,
+          -0.535
+        ]
+      }
+    },
+    "gaussian_blur": {
+      "sabre_full": {
+        "correct_by_seed": [
+          7064,
+          7068
+        ],
+        "accuracy_percent_by_seed": [
+          70.64,
+          70.68
+        ],
+        "accuracy_percent": 70.66
+      },
+      "sabre_no_randomization": {
+        "correct_by_seed": [
+          7068,
+          7068
+        ],
+        "accuracy_percent_by_seed": [
+          70.68,
+          70.68
+        ],
+        "accuracy_percent": 70.68,
+        "full_minus_model_pp": -0.02,
+        "paired_bootstrap_95_ci_pp": [
+          -0.1,
+          0.065
+        ]
+      },
+      "sabre_no_coefficient_filter": {
+        "correct_by_seed": [
+          7042,
+          7045
+        ],
+        "accuracy_percent_by_seed": [
+          70.42,
+          70.45
+        ],
+        "accuracy_percent": 70.435,
+        "full_minus_model_pp": 0.225,
+        "paired_bootstrap_95_ci_pp": [
+          0.105,
+          0.35000000000000003
+        ]
+      },
+      "sabre_no_reconstruction": {
+        "correct_by_seed": [
+          7302,
+          7283
+        ],
+        "accuracy_percent_by_seed": [
+          73.02,
+          72.83
+        ],
+        "accuracy_percent": 72.925,
+        "full_minus_model_pp": -2.265,
+        "paired_bootstrap_95_ci_pp": [
+          -3.055,
+          -1.49
+        ]
+      },
+      "at_resnet18": {
+        "correct_by_seed": [
+          7879,
+          7879
+        ],
+        "accuracy_percent_by_seed": [
+          78.79,
+          78.79
+        ],
+        "accuracy_percent": 78.79,
+        "full_minus_model_pp": -8.13,
+        "paired_bootstrap_95_ci_pp": [
+          -9.09,
+          -7.1450000000000005
+        ]
+      }
+    }
+  }
+}
