@@ -16,6 +16,6 @@
     "summary arithmetic",
     "standard delivery SHA256 manifest"
   ],
-  "remaining_verification": "Complete BPDA backward implementation review",
-  "full_test_clean": "Reported by model owners"
+  "full_test_clean": "Reported by model owners",
+  "bpda_audit_scope": "Saved-record consistency checked; full gradient implementation has not been independently verified."
 }
