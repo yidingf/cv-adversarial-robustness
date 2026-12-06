@@ -5,7 +5,7 @@
   "source_commits": {
     "standard": "2b5c34190a81f32fe38475d696de5d226e74eb7c",
     "adversarial_training": "1d773c59d90b822057295f3e48834f266b3ce382",
-    "SABRE": "e7bc12069cb3c2cca4ec83ea37fa64b2e48a7b0c"
+    "SABRE": "4a135985a1227f4e1d60b51a7667a1042810d28e"
   },
   "SABRE_shared_run_unchanged_since": "9761a76a87ef311665bf8f2c7f967659621d8ae3",
   "SABRE_adaptive": {

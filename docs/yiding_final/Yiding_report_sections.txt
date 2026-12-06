@@ -42,7 +42,7 @@ Removing randomization or coefficient filtering leaves 93.3% and 93.0% under PGD
 
 Evidence scope and limitations
 
-The shared adversarial comparison now includes all three intended model roles. Their reported full-test clean values are distinct from clean accuracy on the fixed attack subset. Common-corruption experiments in Yinuo's supplementary delivery use a separate AT reference checkpoint, Addepalli2022Efficient_RN18, and should retain that identity when combined with the adversarial benchmark.
+The shared adversarial comparison now includes all three intended model roles. Their reported full-test clean values are distinct from clean accuracy on the fixed attack subset. Yinuo's common-corruption delivery uses the same AT checkpoint as the adversarial benchmark, Addepalli2021Towards_RN18: 80.24% clean, 76.64% under Gaussian noise and 73.49% under Gaussian blur on all 10,000 test images.
 
 Common attacks use one native forward draw per score. SABRE internally uses ten variants when randomization is enabled. The saved CSV files support arithmetic and metadata checks, while adversarial tensors, weights and an independent rerun are outside this audit. Full-test clean values in the shared table remain model-owner-reported. For the corrected adaptive attack, Yinuo's delivery includes the attack code, a unit test of its backward rule and the gradient checks, in addition to the per-image records. Its 0/1,000 result has a 95% Clopper-Pearson upper bound of 0.37%.
 
@@ -59,6 +59,6 @@ Yiding Feng implemented the shared evaluation framework, centralized attack sett
 Sources
 https://github.com/yidingf/cv-adversarial-robustness/blob/1d773c59d90b822057295f3e48834f266b3ce382/config/protocol.json
 https://github.com/yidingf/cv-adversarial-robustness/tree/1d773c59d90b822057295f3e48834f266b3ce382/deliverables/liam_adversarial_resnet18
-https://github.com/yidingf/cv-adversarial-robustness/tree/e7bc12069cb3c2cca4ec83ea37fa64b2e48a7b0c/deliverables/yinuo_sabre
+https://github.com/yidingf/cv-adversarial-robustness/tree/4a135985a1227f4e1d60b51a7667a1042810d28e/deliverables/yinuo_sabre
 https://github.com/yidingf/cv-adversarial-robustness/tree/2b5c34190a81f32fe38475d696de5d226e74eb7c/deliverables/hanbing_standard_resnet18
 https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html
