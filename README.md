@@ -2,7 +2,7 @@
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** The AT baseline and SABRE now have delivered shared-protocol attack results that pass saved-record validation. The standard-model adversarial delivery remains pending. SABRE's adaptive results pass arithmetic checks, while complete backward-path implementation review is pending. See `docs/yiding_final/` for updated report text and speaker notes.
+**Current status:** All three shared-protocol adversarial deliveries are available and their saved records pass numerical validation. Standard, AT and SABRE worst-case accuracies are 0.0%, 54.6% and 24.2%. Full-test clean scores remain owner-reported. Complete BPDA backward-path review is pending. See `docs/yiding_final/` and `deliverables/yiding_aggregation/`.
 
 ## 1. Set up the environment
 
