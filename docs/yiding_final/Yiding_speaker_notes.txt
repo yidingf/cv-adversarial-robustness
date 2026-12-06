@@ -30,8 +30,8 @@ The plot uses the same one-thousand-image subset as the attacks. The full-test t
 Can we claim SABRE is robust because PGD and BPDA plus EOT leave high accuracy?
 The strongest recorded attacks reduce its accuracy substantially. The adaptive implementation also needs gradient-path verification before supporting such a claim.
 
-What remains to verify?
-The model owners should confirm implementation descriptions, especially the complete BPDA backward path. All three common-attack result files have been delivered and aggregated.
+What does the BPDA limitation mean?
+The BPDA experiment has been submitted and its counts match. Independently confirming how gradients pass through preprocessing and reconstruction requires the actual attack-runner code. This is a limit of our audit. All three common-attack result files have been delivered and aggregated.
 
 Did Yiding rerun the models?
 My work validates and aggregates the recorded results. Model owners run the model experiments.
