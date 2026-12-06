@@ -1,4 +1,4 @@
-Yiding Feng - report sections ready for group assembly
+Yiding Feng - final report contribution updated 6 December 2026
 
 Shared evaluation protocol
 
@@ -16,23 +16,44 @@ Each model owner submits summary.csv, per_image.csv, metadata.json and a complet
 
 Our intake procedure checks the saved protocol against the shared configuration and recomputes its hash. It verifies seeded sample selection, complete attack-image coverage, model names, class labels, binary correctness flags and consistent clean outcomes across attacks. It recomputes robust accuracy from the per-image records and checks recorded perturbation distances. When combining models, it also checks that image labels match across submissions. Attack execution order may differ while the evaluated attack set remains the same.
 
-Verified adversarial-baseline result
+Verified shared-protocol comparison
 
-The supplied Addepalli2021Towards_RN18 run contains 10,000 attack-image records covering ten attacks on the fixed 1,000-image subset. All numerical intake checks passed. The subset clean accuracy is 803/1,000, or 80.30%. The model owner reports 80.23% clean accuracy on the full 10,000-image test set. PGD accuracy is 60.0%, AutoAttack accuracy is 54.8%, and the across-attack worst-case accuracy is 54.6%.
+The delivered common-attack runs cover Addepalli2021Towards_RN18 and the archived SABRE ResNet-18. Both use the same shared configuration, 1,000 ordered test indices and class labels. Each submission contains 10,000 attack-image records. The results passed configuration, coverage and saved-record consistency checks, and we recomputed their attack-specific and across-attack accuracies.
 
-FAB succeeds on test images 2776 and 9551, which remain correct under AutoAttack. Including these outcomes reduces robust accuracy by 0.2 percentage points relative to AutoAttack alone. The difference supports retaining per-image outcomes when aggregating attack evidence.
+The model owners report full-test clean accuracies of 80.23% for the adversarially trained model and 92.73% for SABRE. On the common attack subset, clean accuracy is 80.30% and 93.20%, respectively. PGD accuracy is 60.0% for adversarial training and 93.2% for SABRE. AutoAttack yields 54.8% and 24.6%, while the per-image intersection across all ten common attacks yields 54.6% and 24.2%.
 
-The audit verifies consistency of submitted records. The saved delivery contains no adversarial tensors for independent perturbation recomputation and no full-test clean prediction file. Checkpoint source and digest are documented by the owner. The shared three-model comparison can be completed once the standard and SABRE submissions arrive.
+SABRE has a 12.50 percentage-point advantage in reported full-test clean accuracy and a 30.4-point lower across-attack robust accuracy. The ordering of the two models under PGD reverses under AutoAttack. Conclusions about their observed clean-robust trade-off therefore depend on the evaluated attack suite. The comparison involves different training checkpoints and learned components, which limits attribution of the observed differences to preprocessing alone. The standard classifier's shared adversarial run remains pending in the reviewed repository branches.
 
-Figure caption
+Per-image aggregation
 
-Adversarial accuracy for Addepalli2021Towards_RN18 under ten attacks, evaluated on the shared 1,000-image CIFAR-10 subset at L-infinity budget 8/255. The dashed line marks the per-image intersection across all attacks, 54.6%. The clean accuracy of this subset is 80.3%. Source: Liam's delivered per-image outcomes, independently aggregated at repository commit 1d773c59d90b822057295f3e48834f266b3ce382.
+For the adversarially trained model, FAB succeeds on two images that remain correct under AutoAttack, reducing accuracy from 54.8% to 54.6% when combining attacks. SABRE's combined score is 24.2%, compared with 24.6% for AutoAttack alone. The intersection therefore identifies four additional failures among AutoAttack survivors for SABRE. These differences arise from attack outcomes on the same images and support retaining per-image records during aggregation.
+
+Adaptive results and interpretation
+
+Yinuo supplied an identity BPDA approximation through the SABRE transform combined with EOT. The recorded attack uses 40 iterations, step size 2/255, random initialization and ten gradient draws per iteration. It retains the native forward computation, and the owner reports that reconstruction uses its original forward context. The adaptive metadata and per-image files use the same 1,000 test images. We checked coverage, recorded perturbation distances and accuracy arithmetic for four preprocessing configurations.
+
+For full SABRE, the recorded BPDA+EOT accuracy is 93.2%, compared with 24.6% under AutoAttack, a difference of 68.6 percentage points. Thus the implemented adaptive configuration supplies a weaker empirical attack result in this experiment. The delivered adaptive records establish this measured outcome, while the underlying attack-runner implementation and complete backward computation remain unverified. A conclusion that the model withstands adaptive attacks would require examining the complete gradient path and attack optimization. The across-attack comparison should retain the stronger observed failures.
+
+In the recorded component runs, removing randomization gives 93.3% under PGD, EOT-PGD and BPDA+EOT. Removing coefficient filtering gives 93.0% under each. Bypassing reconstruction gives 0.1%, 0.0% and 0.2%, respectively. These figures describe the recorded attacks on frozen-weight variants. Differences in gradient accessibility across variants limit the use of these numbers as isolated estimates of each component's defensive contribution. Yinuo's section can present the detailed ablation settings and analysis.
+
+Evidence scope and limitations
+
+The current shared adversarial comparison covers two delivered model roles. The standard classifier has full-test common-corruption results in Yinuo's supplementary delivery, and its ten-attack adversarial submission remains outstanding. Corruption experiments use a separate AT reference checkpoint from the common-attack benchmark. The report should identify those checkpoint differences when discussing the two experiments.
+
+Common attacks use one native forward draw per score. SABRE internally uses ten variants when randomization is enabled. The saved CSV files support arithmetic and metadata checks, while adversarial tensors, weights and an independent rerun are outside this audit. Full-test clean values in the shared table remain model-owner-reported. The numerical adaptive audit supports saved-record consistency and leaves the effectiveness of the BPDA backward approximation open.
+
+Figure captions
+
+Figure 1. Two-model shared-protocol results on the fixed 1,000-image CIFAR-10 attack subset, at L-infinity budget 8/255 and seed 2026. Clean bars use the same subset as attack bars. Across-attack robust accuracy is the fraction correct on clean inputs and under every one of the ten common attacks. Values derive from submitted per-image records. The standard-model adversarial row remains pending.
+
+Figure 2. Full SABRE accuracy under PGD, the recorded BPDA+EOT configuration, and AutoAttack on the same 1,000-image subset. BPDA uses an identity approximation through the transform, 40 iterations and ten gradient draws. The discrepancy shows that the recorded attack configurations obtain different empirical failure rates. Source-code verification of the complete adaptive gradient path remains pending.
 
 Yiding's contribution statement
 
-Yiding Feng implemented the shared evaluation framework, centralized attack settings, fixed-seed test-subset selection and standardized output schema. He implemented result intake and per-image aggregation, audited the delivered adversarial-model records, reproduced existing pilot summaries and generated the evidence tables and figures. He prepared the shared-protocol, metric and result-validation sections and his presentation material.
+Yiding Feng implemented the shared evaluation framework, centralized attack settings, fixed-seed selection and standardized output schema. He implemented result intake and per-image aggregation, audited the two delivered common-attack runs and the recorded adaptive/ablation counts, and generated comparison tables and figures. He prepared the shared-protocol, metric, validation and comparative-result sections, along with his presentation material.
 
 Sources
 https://github.com/yidingf/cv-adversarial-robustness/blob/1d773c59d90b822057295f3e48834f266b3ce382/config/protocol.json
 https://github.com/yidingf/cv-adversarial-robustness/tree/1d773c59d90b822057295f3e48834f266b3ce382/deliverables/liam_adversarial_resnet18
+https://github.com/yidingf/cv-adversarial-robustness/tree/9761a76a87ef311665bf8f2c7f967659621d8ae3/deliverables/yinuo_sabre
 https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html
