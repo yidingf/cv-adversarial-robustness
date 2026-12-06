@@ -36,7 +36,7 @@ Yinuo supplied an identity BPDA approximation through the SABRE transform combin
 
 For full SABRE, the recorded BPDA+EOT accuracy is 93.2%, compared with 24.6% under AutoAttack, a difference of 68.6 percentage points. Thus the implemented adaptive configuration supplies a weaker empirical attack result in this experiment. The delivered adaptive records establish this measured outcome, while the underlying attack-runner implementation and complete backward computation remain unverified. A conclusion that the model withstands adaptive attacks would require examining the complete gradient path and attack optimization. The across-attack comparison should retain the stronger observed failures.
 
-In the recorded component runs, removing randomization gives 93.3% under PGD, EOT-PGD and BPDA+EOT. Removing coefficient filtering gives 93.0% under each. Bypassing reconstruction gives 0.1%, 0.0% and 0.2%, respectively. These figures describe the recorded attacks on frozen-weight variants. Differences in gradient accessibility across variants limit the use of these numbers as isolated estimates of each component's defensive contribution. Yinuo's section can present the detailed ablation settings and analysis.
+In the recorded component runs, removing randomization gives 93.3% under PGD, EOT-PGD and BPDA+EOT. Removing coefficient filtering gives 93.0% under each. Bypassing reconstruction gives 0.1%, 0.0% and 0.2%, respectively. These figures describe the recorded attacks on frozen-weight variants. Interpreting these differences requires checking whether the attacks receive useful gradients through each variant. The current record audit leaves that implementation question open. Yinuo's section can present the detailed ablation settings and analysis.
 
 Evidence scope and limitations
 
@@ -48,7 +48,7 @@ Figure captions
 
 Figure 1. Three-model shared-protocol results on the fixed 1,000-image CIFAR-10 attack subset, at L-infinity budget 8/255 and seed 2026. Clean bars use the same subset as attack bars. Across-attack robust accuracy is the fraction correct on clean inputs and under every one of the ten common attacks. Values derive from submitted per-image records. 
 
-Figure 2. Full SABRE accuracy under PGD, the recorded BPDA+EOT configuration, and AutoAttack on the same 1,000-image subset. BPDA uses an identity approximation through the transform, 40 iterations and ten gradient draws. The discrepancy shows that the recorded attack configurations obtain different empirical failure rates. Source-code verification of the complete adaptive gradient path remains pending.
+Figure 2. Full SABRE accuracy under PGD, the recorded BPDA+EOT configuration, and AutoAttack on the same 1,000-image subset. BPDA uses an identity approximation through the transform, 40 iterations and ten gradient draws. The discrepancy shows that the recorded attack configurations obtain different empirical failure rates. The complete adaptive gradient implementation has not undergone independent verification in this record-level audit.
 
 Yiding's contribution statement
 
