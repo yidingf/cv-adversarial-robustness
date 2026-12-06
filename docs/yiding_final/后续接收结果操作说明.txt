@@ -1,17 +1,16 @@
-Updated 2026-12-06
+Updated 2026-12-06: all three common-attack deliveries are available and aggregated.
 
-The AT and SABRE shared-protocol deliveries passed numeric validation. Worst-case accuracy is 54.6% and 24.2%, respectively. SABRE adaptive and ablation records passed count and coverage checks. Complete BPDA backward-path implementation review remains pending.
+Source commits
+Standard: 2b5c34190a81f32fe38475d696de5d226e74eb7c
+AT: 1d773c59d90b822057295f3e48834f266b3ce382
+SABRE: 9761a76a87ef311665bf8f2c7f967659621d8ae3
 
-AT repository path: deliverables/liam_adversarial_resnet18/run on main.
-SABRE repository path: deliverables/yinuo_sabre/results/wavelet_preprocessing on codex/sabre-final-results.
-Download the complete run directories into the same working copy before combining them.
+To reproduce the local three-model aggregation with a new output directory:
+python scripts/finalize_results.py output/final_audit/hanbing_submission/results/standard_resnet18 output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/three_model_next
 
-Existing local inputs can be processed with:
-python scripts/finalize_results.py output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/two_model_next
+These output paths refer to local evidence snapshots. Other machines should download the complete run directories from the source commits and substitute their own paths.
 
-When Hanbing delivers the standard-model run, place it in results/standard_resnet18 and run:
-python scripts/finalize_results.py results/standard_resnet18 output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/three_model_final
+Recorded worst-case accuracy: standard 0.0%, AT 54.6%, SABRE 24.2%.
+Shared metrics and per-image counts are verified across all three models. Hanbing's six-file SHA256 manifest also matches the downloaded source contents.
 
-The output paths above refer to this computer's evidence snapshots. Other team members should substitute their own downloaded run-directory paths. Choose a new output directory. Confirm model identities cover standard, AT and SABRE before drawing the final comparison.
-
-Update the three-model table and conclusions after standard-model results arrive. Adaptive runs and ablations retain their own protocol and should be summarized separately.
+Yiding's remaining group-assembly work is to insert these final tables, figures and his speaking section into the group's report and presentation. The complete BPDA backward-path review remains a model-owner implementation issue. Full-test clean accuracy is owner-reported in the shared table.
