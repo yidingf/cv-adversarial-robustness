@@ -1,0 +1,13 @@
+variant,source,attack,num_samples,subset_clean_accuracy,robust_accuracy,correct_to_wrong,wrong_to_correct,max_linf
+full,old,BPDAEOT,1000,0.932,0.932,0,68,0.03137257695198059
+full,new,BPDAEOTCTX,1000,0.932,0.0,932,0,0.03137257695198059
+full,shared,worst case of 10 shared attacks,1000,,0.242,,,
+full,shared+new,worst case of 10 shared attacks + BPDAEOTCTX,1000,,0.0,,,
+no_randomization,old,PGD,1000,0.933,0.933,0,67,0.03137257695198059
+no_randomization,old,EOTPGD,1000,0.933,0.933,0,67,0.03137257695198059
+no_randomization,old,BPDAEOT,1000,0.933,0.933,0,67,0.03137257695198059
+no_randomization,new,BPDAEOTCTX,1000,0.933,0.0,933,0,0.03137257695198059
+no_coefficient_filter,old,PGD,1000,0.93,0.93,0,70,0.03137257695198059
+no_coefficient_filter,old,EOTPGD,1000,0.93,0.93,0,70,0.03137257695198059
+no_coefficient_filter,old,BPDAEOT,1000,0.93,0.93,0,70,0.03137257695198059
+no_coefficient_filter,new,BPDAEOTCTX,1000,0.93,0.0,930,0,0.03137257695198059

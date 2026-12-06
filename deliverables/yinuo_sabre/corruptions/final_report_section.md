@@ -2,7 +2,7 @@
 
 ## Methods
 
-We evaluated the standard ResNet-18, the adversarially trained Addepalli ResNet-18, and the archived SABRE ResNet-18 on all 10,000 official CIFAR-10 test images. Each model received the same 32 × 32 RGB inputs, scaled to [0, 1], with its checkpoint-specific preprocessing. We tested clean images, additive Gaussian noise with a standard deviation of 0.08 on the [0, 1] scale, and Gaussian blur with a 3 × 3 kernel and a standard deviation of 0.8 pixels. We clipped noisy inputs to [0, 1] and used reflect padding for blur. The noise realization was shared across models and seeds.
+We evaluated the standard ResNet-18, the adversarially trained ResNet-18 `Addepalli2022Efficient_RN18` from RobustBench, and the archived SABRE ResNet-18 on all 10,000 official CIFAR-10 test images. Each model received the same 32 × 32 RGB inputs, scaled to [0, 1], with its checkpoint-specific preprocessing. We tested clean images, additive Gaussian noise with a standard deviation of 0.08 on the [0, 1] scale, and Gaussian blur with a 3 × 3 kernel and a standard deviation of 0.8 pixels. We clipped noisy inputs to [0, 1] and used reflect padding for blur. The noise realization was shared across models and seeds.
 
 For each SABRE ablation, we froze the weights and changed one stage at inference time. We disabled input randomization, disabled adaptive coefficient filtering while retaining the forward and inverse wavelet transforms, or bypassed the learned reconstruction stage before classification. SABRE used 10 internal variants in the full configuration. We averaged the top-1 accuracies of the two separately scored runs with inference seeds 17 and 83. The standard baseline was scored once. We estimated paired accuracy differences using 4,000 bootstrap resamples of image IDs within class, with the inference seeds and corruption realization held fixed. [CIFAR-10 dataset](https://cave.cs.toronto.edu/kriz/cifar.html) · [SABRE paper](https://alec-diallo.github.io/publications/sabre) · [Standard checkpoint source](https://github.com/huyvnphan/PyTorch_CIFAR10/tree/641cac24371b17052b9bb6e56af1c83b5e97cd7f)
 
@@ -13,10 +13,10 @@ For each SABRE ablation, we froze the weights and changed one stage at inference
 | Model | Clean | Gaussian noise | Gaussian blur |
 | --- | ---: | ---: | ---: |
 | Standard ResNet-18 | 93.07% | 52.99% | 79.58% |
-| Addepalli AT ResNet-18 | 85.71% | 80.69% | 78.79% |
+| AT ResNet-18 (Addepalli2022Efficient_RN18) | 85.71% | 80.69% | 78.79% |
 | SABRE ResNet-18 | 92.73% | 79.35% | 70.66% |
 
-SABRE was within 0.34 percentage points (pp) of the standard model on clean inputs. Under Gaussian noise, SABRE scored 26.36 pp above the standard model and 1.34 pp below the AT model. Under Gaussian blur, SABRE scored 8.92 pp below the standard model and 8.13 pp below the AT model. These checkpoints were trained independently, so the model comparisons include differences in training and model implementation.
+SABRE was within 0.34 percentage points (pp) of the standard model on clean inputs. Under Gaussian noise, SABRE scored 26.36 pp above the standard model and 1.34 pp below the AT model. Under Gaussian blur, SABRE scored 8.92 pp below the standard model and 8.13 pp below the AT model. These checkpoints were trained independently, so the model comparisons include differences in training and model implementation. This AT checkpoint differs from `Addepalli2021Towards_RN18`, which the group used for the shared adversarial benchmark.
 
 **Table 2.** Inference-time SABRE ablations with frozen weights.
 

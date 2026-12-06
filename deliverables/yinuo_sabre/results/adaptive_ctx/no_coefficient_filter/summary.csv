@@ -1,0 +1,2 @@
+model,attack,epsilon,num_samples,clean_accuracy,subset_clean_accuracy,robust_accuracy,random_seed,runtime,protocol_hash,smoke
+sabre_no_coefficient_filter,BPDAEOTCTX,0.03137254901960784,1000,0.9269,0.93,0.0,2026,775.8386159297079,87f53702d8c3ff62986f15a4526ae53066f8f1631aa13bfb7dd8bd36ce11f8ef,False
