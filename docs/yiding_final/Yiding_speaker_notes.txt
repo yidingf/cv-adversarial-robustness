@@ -1,34 +1,35 @@
-Yiding's presentation section
-Suggested duration approximately two minutes, subject to the group's presentation allocation.
-Use the two content slides in Yiding_presentation.pptx inside the group deck. Its opening page identifies this section when viewed separately.
+Yiding presentation script, updated 6 December 2026
+Suggested duration about three minutes, adjustable to the group's allocation.
+Use the three content slides after the section title page.
 
-Slide 1 - Shared evaluation protocol
+Shared evaluation protocol
 
-My part of the project was to build a shared evaluation framework so that each model uses the same test conditions. We evaluate clean accuracy on all ten thousand CIFAR-10 test images. For adversarial evaluation, a fixed seed selects the same one thousand images for every model. The perturbation budget is eight over two hundred fifty-five under the L-infinity norm.
+My responsibility was to build the shared evaluator and aggregate the results. We evaluate clean accuracy on all ten thousand CIFAR-10 test images, and use a fixed set of one thousand images for attacks. Every model uses the same indices, seed and attack configuration, with an L-infinity budget of eight over two hundred fifty-five.
 
-The model owners connect their classifiers through a common interface, and our configuration defines all ten attacks centrally. Each run saves the configuration and test indices together with summary and per-image results. Before aggregation, I check that these records match the shared protocol and that every expected attack-image pair is present.
+The model owners submit both summary and per-image outcomes. I check configuration hashes, sample coverage, class labels and correctness flags, then recompute the scores. An image counts toward the across-attack robust accuracy only if it is correct on its clean input and under every evaluated attack.
 
-Slide 2 - Combining attacks changes the measured worst case
+Shared results for the two delivered models
 
-For worst-case robust accuracy, an image must be correct on its clean input and remain correct under every evaluated attack. This requires keeping per-image outcomes, because different attacks may break different images.
+We now have shared-protocol results for the adversarially trained model and SABRE. On the common subset, their clean accuracies are eighty point three and ninety-three point two percent. Under PGD, SABRE appears substantially stronger. Under AutoAttack, the ordering reverses, with fifty-four point eight percent for adversarial training and twenty-four point six percent for SABRE. Combining all ten attacks gives fifty-four point six and twenty-four point two percent.
 
-I checked this using Liam's submitted adversarially trained model. On the attack subset, clean accuracy is eighty point three percent. PGD accuracy is sixty percent, and AutoAttack accuracy is fifty-four point eight percent. Combining all ten attacks gives fifty-four point six percent. FAB breaks two images that survived AutoAttack, accounting for the difference.
+The worst-case gap is thirty point four percentage points in favor of the adversarially trained model. These classifiers also differ in their training checkpoints and learned components, so the comparison describes the delivered systems. The standard-model adversarial row still needs its owner's result files.
 
-These numbers come from recomputing the saved records. The remaining model submissions will use the same intake procedure before we generate the final comparison.
+Attack configuration and adaptive evaluation
 
-Possible questions
+For full SABRE, the recorded BPDA plus EOT attack leaves ninety-three point two percent correct, while AutoAttack leaves twenty-four point six percent correct. The large discrepancy means the recorded adaptive configuration is weaker in this experiment. The saved counts are consistent, but confirming the full backward computation requires the attack code.
 
-Why keep per-image results?
-Different attacks can succeed on different images. The across-attack intersection accounts for all observed failures.
+Our aggregation therefore retains the strongest observed failures across attacks. For example, FAB breaks two images that survive AutoAttack for the adversarially trained model. This is the reason we combine per-image outcomes when reporting worst-case accuracy.
 
-Why is full clean accuracy 80.23% but subset clean accuracy 80.30%?
-They use different denominators, ten thousand images and the fixed one-thousand-image attack subset.
+Questions and short answers
 
-Does 54.6% prove the model is robust to all possible attacks?
-It reports the surviving fraction under our configured attack suite and budget.
+Why is the plot's clean accuracy different from the full-test clean accuracy?
+The plot uses the same one-thousand-image subset as the attacks. The full-test table uses ten thousand images.
 
-What remains for Yiding?
-Receive and validate the standard/SABRE result directories, then rerun the prepared aggregation to complete the three-model table and plot.
+Can we claim SABRE is robust because PGD and BPDA plus EOT leave high accuracy?
+The strongest recorded attacks reduce its accuracy substantially. The adaptive implementation also needs gradient-path verification before supporting such a claim.
 
-What can be checked from CSV alone?
-Coverage, parameter metadata, recorded distances, correctness logic and aggregate arithmetic. Independent rerunning needs the original model assets and input/output tensors.
+What is still needed for the three-model conclusion?
+Hanbing's standard-model ten-attack run, plus the model-owner review of adaptive implementation details.
+
+Did Yiding rerun the models?
+My work validates and aggregates the recorded results. Model owners run the model experiments.
