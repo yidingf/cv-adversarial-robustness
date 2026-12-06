@@ -1,0 +1,14 @@
+job=1958674 host=c05 cpu_threads=6
+python 3.11.16 torch 2.7.1+cpu numpy 2.4.6
+clean at_resnet18 8571/10000 differing_from_dec2=0
+gaussian_noise at_resnet18 8069/10000 differing_from_dec2=0
+gaussian_blur at_resnet18 7879/10000 differing_from_dec2=0
+Dec 2 AT predictions reproduced exactly for all three conditions.
+checkpoint_sha256=5f306c8140e7c4061e8bf2a2d2b093df2bb67cdb8c655fab7fc1d9bf26ace8f7 torch=2.7.1+cpu
+input clean shape=(10000, 3, 32, 32) sha256=53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d
+input gaussian_noise shape=(10000, 3, 32, 32) sha256=abb6bd2eb00c551a77140778dcf1e3fbf7e8a89cf5ddd9cfacd6b96ea959cbf0
+input gaussian_blur shape=(10000, 3, 32, 32) sha256=9eda0bcef83e335e22cc46b5b74549b9c27e48e511749bc91fee3a77cad5d0ca
+clean at_resnet18_addepalli2021towards 8024/10000 elapsed=143.8s
+gaussian_noise at_resnet18_addepalli2021towards 7664/10000 elapsed=147.7s
+gaussian_blur at_resnet18_addepalli2021towards 7349/10000 elapsed=152.7s
+Saved 30000 predictions: /home/ysheng15/workspace/cv-wavelet-robustness/at2021-corruption-20261206/results/at2021_full.csv
