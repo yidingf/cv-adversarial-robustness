@@ -2,7 +2,7 @@
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** The adversarially trained baseline has a submitted ten-attack run whose saved records pass numerical validation. Standard and SABRE shared-protocol adversarial deliveries remain pending. The separate [SABRE midpoint pilot](pilots/sabre_corruptions/README.md) contains clean and common-corruption results.
+**Current status:** The AT baseline and SABRE now have delivered shared-protocol attack results that pass saved-record validation. The standard-model adversarial delivery remains pending. SABRE's adaptive results pass arithmetic checks, while complete backward-path implementation review is pending. See `docs/yiding_final/` for updated report text and speaker notes.
 
 ## 1. Set up the environment
 
