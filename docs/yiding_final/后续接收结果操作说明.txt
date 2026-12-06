@@ -1,0 +1,17 @@
+Updated 2026-12-06: all three common-attack deliveries are available and aggregated.
+
+Source commits
+Standard: 2b5c34190a81f32fe38475d696de5d226e74eb7c
+AT: 1d773c59d90b822057295f3e48834f266b3ce382
+SABRE: 4a135985a1227f4e1d60b51a7667a1042810d28e (shared ten-attack run unchanged since 9761a76; adds the corrected adaptive attack and the corruption rerun with Liam's AT checkpoint)
+
+To reproduce the local three-model aggregation with a new output directory:
+python scripts/finalize_results.py output/final_audit/hanbing_submission/results/standard_resnet18 output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/three_model_next
+
+These output paths refer to local evidence snapshots. Other machines should download the complete run directories from the source commits and substitute their own paths.
+
+Worst-case accuracy over the ten shared attacks: standard 0.0%, AT 54.6%, SABRE 24.2%.
+With Yinuo's corrected adaptive attack (BPDAEOTCTX) added, SABRE is 0.0%. Report 0.0% as SABRE's final adversarial accuracy.
+Shared metrics and per-image counts are verified across all three models. Hanbing's six-file SHA256 manifest also matches the downloaded source contents.
+
+Yiding's remaining group-assembly work is to insert these final tables, figures and his speaking section into the group's report and presentation. The BPDA backward-path question is resolved in deliverables/yinuo_sabre (attack code, unit test, gradient checks and per-image records). Figure 2 needs a fourth bar for BPDAEOTCTX (0.0%); see deliverables/yiding_aggregation/final_table_percent.csv for the final table. Full-test clean accuracy is owner-reported in the shared table.

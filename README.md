@@ -1,8 +1,25 @@
-# Adversarial Robustness Evaluation — Midpoint
+# Adversarial Robustness Evaluation — Final
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** All ten attack interfaces have passed a basic check using eight synthetic images and a temporary random model. The shared evaluator is at the smoke-check stage. The separate [SABRE midpoint pilot](pilots/sabre_corruptions/README.md) contains trained-model results for clean images and two common corruptions.
+**Current status:** All three shared-protocol adversarial deliveries are available and their saved records pass numerical validation. Over the ten shared attacks, standard, AT and SABRE worst-case accuracies are 0.0%, 54.6% and 24.2%. A corrected adaptive attack (BPDA+EOT through SABRE's detached reconstruction context) reduces SABRE to 0.0%, so its shared-attack score reflects gradient masking. Full-test clean scores remain owner-reported. See `docs/yiding_final/` and `deliverables/yiding_aggregation/`.
+
+## Final results
+
+| Model | Clean | Gaussian noise | Gaussian blur | Worst case, ten shared attacks | Final worst case with adaptive attack |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard ResNet-18 | 93.07% | 52.99% | 79.58% | 0.0% | 0.0% |
+| Adversarial training (Addepalli2021Towards_RN18) | 80.24% | 76.64% | 73.49% | 54.6% | 54.6% |
+| SABRE | 92.73% | 79.35% | 70.66% | 24.2% | 0.0% |
+
+Clean and corruption accuracy use all 10,000 test images. Attack results use the shared 1,000-image subset at L-infinity 8/255. Liam's shared run reports 80.23% clean accuracy for the AT model; the corruption run gives 80.24% (one image differs).
+
+| Delivery | Owner | Contents |
+| --- | --- | --- |
+| `deliverables/hanbing_standard_resnet18/` | Hanbing | Standard ResNet-18 shared-attack run |
+| `deliverables/liam_adversarial_resnet18/` | Liam | AT ResNet-18 shared-attack run |
+| `deliverables/yinuo_sabre/` | Yinuo | SABRE shared-attack run, adaptive attack (`BPDAEOTCTX`), ablations, clean and corruption study |
+| `deliverables/yiding_aggregation/` and `docs/yiding_final/` | Yiding | Three-model aggregation, report text and speaker notes |
 
 ## 1. Set up the environment
 
@@ -92,3 +109,19 @@ Standard attacks alone do not establish robustness for randomized or non-differe
 - [SABRE midpoint report section](docs/Yinuo_midpoint_progress.md): Yinuo's CIFAR-10 pilot and component ablations.
 
 [TorchAttacks documentation](https://adversarial-attacks-pytorch.readthedocs.io/en/latest/attacks.html)
+
+## Final result intake and Yiding's report material
+
+`scripts/finalize_results.py` validates real-data submissions before generating tables and charts. It checks the shared protocol, seeded image selection, complete per-image records, labels, perturbation values, and summary arithmetic. Original result files remain the evidence source.
+
+```bash
+python scripts/finalize_results.py results/standard_resnet18 deliverables/liam_adversarial_resnet18/run results/wavelet_preprocessing --out output/three_model_final
+```
+
+Provide the actual three run-directory paths and choose a new output directory. A single available model can also be processed by supplying only its run directory. `validation.json` records how many model submissions were received. Confirm their checkpoint identities cover the intended standard, adversarially trained and SABRE roles. Adaptive attack and ablation results use their own experimental settings and should accompany the shared comparison.
+
+The output includes `main_table.csv`, `main_table_percent.csv`, `all_attacks.csv`, `attack_comparison.png`, `comparison.png`, and `validation.json`.
+
+`docs/yiding_final/` contains Yiding's report text, speaker script and handoff instructions. The report text explains the shared methods and the already-verified AT results. Full-test clean accuracy remains owner-reported in the current evidence.
+
+Validation regression checks run with `python -m unittest discover -s tests -v`.

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-06",
+  "models": 3,
+  "common_attack_records": 30000,
+  "source_commits": {
+    "standard": "2b5c34190a81f32fe38475d696de5d226e74eb7c",
+    "adversarial_training": "1d773c59d90b822057295f3e48834f266b3ce382",
+    "SABRE": "4a135985a1227f4e1d60b51a7667a1042810d28e"
+  },
+  "SABRE_shared_run_unchanged_since": "9761a76a87ef311665bf8f2c7f967659621d8ae3",
+  "SABRE_adaptive": {
+    "attack": "BPDAEOTCTX",
+    "records": "deliverables/yinuo_sabre/results/adaptive_ctx",
+    "full_sabre_accuracy": 0.0,
+    "full_sabre_worst_case_with_shared_attacks": 0.0
+  },
+  "checks": [
+    "shared protocol",
+    "seeded sample selection",
+    "class-label agreement",
+    "record coverage and correctness flags",
+    "recorded perturbation distances",
+    "summary arithmetic",
+    "standard delivery SHA256 manifest"
+  ],
+  "full_test_clean": "Reported by model owners",
+  "bpda_audit_scope": "Transform-only BPDA+EOT missed the detached reconstruction context. The corrected attack code, its unit test and gradient checks are delivered with the per-image records in deliverables/yinuo_sabre."
+}

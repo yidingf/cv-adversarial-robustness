@@ -12,7 +12,7 @@ def main():
         if not (run/'COMPLETE').exists(): raise ValueError(f'Incomplete run: {run}')
         m=json.loads((run/'metadata.json').read_text())
         if m['smoke'] and not a.allow_smoke: raise ValueError('Smoke data excluded by default')
-        sig=(m['protocol_hash'],m['sample_indices'],m['attacks'],m['smoke'])
+        sig=(m['protocol_hash'],m['sample_indices'],sorted(m['attacks']),m['smoke'])
         if signature is not None and sig != signature: raise ValueError('Protocol, samples or attacks differ')
         signature=sig
         if m['model'] in models: raise ValueError('Duplicate model')
