@@ -10,15 +10,13 @@ The model owners submit both summary and per-image outcomes. I check configurati
 
 Shared results for all three models
 
-We now have all three model submissions. On normal images, the standard model and SABRE achieve about ninety-three percent accuracy, while adversarial training achieves about eighty percent. Under the combined attack suite, the standard model has zero percent surviving accuracy, SABRE has twenty-four point two percent, and adversarial training has fifty-four point six percent.
+We now have all three model submissions. On normal images, the standard model and SABRE achieve about ninety-three percent accuracy, while adversarial training achieves about eighty percent. Under the ten shared attacks, the standard model has zero percent surviving accuracy, SABRE has twenty-four point two percent, and adversarial training has fifty-four point six percent.
 
-SABRE therefore improves the recorded worst-case result relative to the standard checkpoint, while the adversarially trained model performs best under this attack suite. The checkpoints also differ in training, so we interpret this as a system-level comparison.
-
-A major observation is that PGD and AutoAttack reverse the ordering of SABRE and adversarial training. We therefore retain the strongest observed failures across the suite when combining results.
+A major observation is that PGD and AutoAttack reverse the ordering of SABRE and adversarial training. SABRE keeps ninety-three percent under PGD, but AutoAttack drops it to about twenty-five percent. This pattern is a warning sign of gradient masking, and the adaptive evaluation confirms it. With the corrected adaptive attack, SABRE falls to zero percent, the same as the standard model. Only adversarial training keeps measurable robustness. The checkpoints also differ in training, so we interpret this as a system-level comparison.
 
 Attack configuration and adaptive evaluation
 
-For full SABRE, the recorded BPDA plus EOT attack leaves ninety-three point two percent correct, while AutoAttack leaves twenty-four point six percent correct. The large discrepancy means the recorded adaptive configuration is weaker in this experiment. The saved counts are consistent, but confirming the full backward computation requires the attack code.
+For full SABRE, the first BPDA plus EOT attack left ninety-three point two percent correct, while AutoAttack left twenty-four point six percent. Yinuo found the reason. SABRE's reconstruction network builds two context images from a detached copy of the input, so the attack received no gradient through that path. The corrected attack passes the gradient through it as well, and SABRE drops to zero percent on all one thousand images. Turning off randomization or coefficient filtering gives the same zero percent.
 
 Our aggregation therefore retains the strongest observed failures across attacks. For example, FAB breaks two images that survive AutoAttack for the adversarially trained model. This is the reason we combine per-image outcomes when reporting worst-case accuracy.
 
@@ -28,10 +26,13 @@ Why is the plot's clean accuracy different from the full-test clean accuracy?
 The plot uses the same one-thousand-image subset as the attacks. The full-test table uses ten thousand images.
 
 Can we claim SABRE is robust because PGD and BPDA plus EOT leave high accuracy?
-The strongest recorded attacks reduce its accuracy substantially. The adaptive implementation also needs gradient-path verification before supporting such a claim.
+No. Those attacks received a misleading gradient. They even turned most wrong predictions into correct ones. The corrected adaptive attack reduces SABRE to zero percent.
 
-What does the BPDA limitation mean?
-The BPDA experiment has been submitted and its counts match. Independently confirming how gradients pass through preprocessing and reconstruction requires the actual attack-runner code. This is a limit of our audit. All three common-attack result files have been delivered and aggregated.
+How do we know the corrected attack is right?
+Its forward pass is unchanged, and a unit test checks its backward rule. On ninety-six separate test images, one step along the corrected gradient flipped seventy-nine correct predictions to wrong, while the old gradients flipped none. The attack code and records are in Yinuo's delivery.
+
+Does this change the clean or corruption results?
+No. Those results do not use the attack, so SABRE's clean and noise results stand.
 
 Did Yiding rerun the models?
 My work validates and aggregates the recorded results. Model owners run the model experiments.

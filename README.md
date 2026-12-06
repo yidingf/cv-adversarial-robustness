@@ -2,7 +2,7 @@
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
-**Current status:** All three shared-protocol adversarial deliveries are available and their saved records pass numerical validation. Standard, AT and SABRE worst-case accuracies are 0.0%, 54.6% and 24.2%. Full-test clean scores remain owner-reported. The BPDA audit checks submitted records; its full gradient implementation has not been independently verified. See `docs/yiding_final/` and `deliverables/yiding_aggregation/`.
+**Current status:** All three shared-protocol adversarial deliveries are available and their saved records pass numerical validation. Over the ten shared attacks, standard, AT and SABRE worst-case accuracies are 0.0%, 54.6% and 24.2%. A corrected adaptive attack (BPDA+EOT through SABRE's detached reconstruction context) reduces SABRE to 0.0%, so its shared-attack score reflects gradient masking. Full-test clean scores remain owner-reported. See `docs/yiding_final/` and `deliverables/yiding_aggregation/`.
 
 ## 1. Set up the environment
 
