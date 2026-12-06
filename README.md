@@ -1,8 +1,25 @@
-# Adversarial Robustness Evaluation — Midpoint
+# Adversarial Robustness Evaluation — Final
 
 Shared evaluation code for our CIFAR-10 project comparing standard training, adversarial training, and wavelet preprocessing.
 
 **Current status:** All three shared-protocol adversarial deliveries are available and their saved records pass numerical validation. Over the ten shared attacks, standard, AT and SABRE worst-case accuracies are 0.0%, 54.6% and 24.2%. A corrected adaptive attack (BPDA+EOT through SABRE's detached reconstruction context) reduces SABRE to 0.0%, so its shared-attack score reflects gradient masking. Full-test clean scores remain owner-reported. See `docs/yiding_final/` and `deliverables/yiding_aggregation/`.
+
+## Final results
+
+| Model | Clean | Gaussian noise | Gaussian blur | Worst case, ten shared attacks | Final worst case with adaptive attack |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard ResNet-18 | 93.07% | 52.99% | 79.58% | 0.0% | 0.0% |
+| Adversarial training (Addepalli2021Towards_RN18) | 80.24% | 76.64% | 73.49% | 54.6% | 54.6% |
+| SABRE | 92.73% | 79.35% | 70.66% | 24.2% | 0.0% |
+
+Clean and corruption accuracy use all 10,000 test images. Attack results use the shared 1,000-image subset at L-infinity 8/255. Liam's shared run reports 80.23% clean accuracy for the AT model; the corruption run gives 80.24% (one image differs).
+
+| Delivery | Owner | Contents |
+| --- | --- | --- |
+| `deliverables/hanbing_standard_resnet18/` | Hanbing | Standard ResNet-18 shared-attack run |
+| `deliverables/liam_adversarial_resnet18/` | Liam | AT ResNet-18 shared-attack run |
+| `deliverables/yinuo_sabre/` | Yinuo | SABRE shared-attack run, adaptive attack (`BPDAEOTCTX`), ablations, clean and corruption study |
+| `deliverables/yiding_aggregation/` and `docs/yiding_final/` | Yiding | Three-model aggregation, report text and speaker notes |
 
 ## 1. Set up the environment
 
