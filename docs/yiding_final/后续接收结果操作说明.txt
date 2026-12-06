@@ -1,36 +1,17 @@
-你现在完成的工作
-1. 统一接口、配置、选图和输出格式已有初版并已跑通。
-2. Liam 的 10000 条逐图记录已核验，正式汇总通过。
-3. 自动接收正式结果的 scripts/finalize_results.py 已实现并实际运行。
-4. 已有实验表图已经生成，见本目录外的 verified_evidence。
-5. Yiding_report_sections.txt 可直接复制到组内 Google Docs 对应章节。
-6. Yiding_speaker_notes.txt 是你的英文讲稿和问答准备。
-7. Yiding_presentation.pptx 中两页内容可插入整组 slides，PDF 用于预览。
+Updated 2026-12-06
 
-收到 Hanbing 和 Yinuo 的结果后
-把完整目录分别存为 results/standard_resnet18 和 results/wavelet_preprocessing。
-每个目录应有 metadata.json、summary.csv、per_image.csv 和 COMPLETE。
-Liam 已有结果在 output/final_audit/source/deliverables/liam_adversarial_resnet18/run。
-在项目根目录启用 .venv 后运行下面的命令。确认三个输入路径都存在。
+The AT and SABRE shared-protocol deliveries passed numeric validation. Worst-case accuracy is 54.6% and 24.2%, respectively. SABRE adaptive and ablation records passed count and coverage checks. Complete BPDA backward-path implementation review remains pending.
 
-python scripts/finalize_results.py results/standard_resnet18 output/final_audit/source/deliverables/liam_adversarial_resnet18/run results/wavelet_preprocessing --out output/three_model_final
+AT repository path: deliverables/liam_adversarial_resnet18/run on main.
+SABRE repository path: deliverables/yinuo_sabre/results/wavelet_preprocessing on codex/sabre-final-results.
+Download the complete run directories into the same working copy before combining them.
 
-输出
-main_table.csv 为小数准确率，main_table_percent.csv 为百分数。
-all_attacks.csv 为每种攻击结果，attack_comparison.png 为各攻击多模型对比。
-comparison.png 为 clean 与 worst-case 对比。
-validation.json 保存交付身份和当前接收的模型数。最终三模型比较需要人工核对模型身份覆盖 standard、AT、SABRE。
-输出文件夹必须是新目录。
+Existing local inputs can be processed with:
+python scripts/finalize_results.py output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/two_model_next
 
-若报错
-先看报错指出的是缺文件、配置不一致、选图不一致、标签不一致，还是逐图记录矛盾。
-把报错和对应结果交给模型负责人核对。不要手工改准确率来通过检查。
-如果组内决定更改共享参数，需要按约定重新生成可比较的结果。
+When Hanbing delivers the standard-model run, place it in results/standard_resnet18 and run:
+python scripts/finalize_results.py results/standard_resnet18 output/final_audit/source/deliverables/liam_adversarial_resnet18/run output/final_audit/yinuo_submission --out output/three_model_final
 
-Yinuo 的自适应和消融
-上述聚合命令用于十种共同攻击。BPDA+EOT 和四组组件实验需要额外保留各自的配置、样本与逐图结果，届时按对应实验条件汇总。
+The output paths above refer to this computer's evidence snapshots. Other team members should substitute their own downloaded run-directory paths. Choose a new output directory. Confirm model identities cover standard, AT and SABRE before drawing the final comparison.
 
-当前剩余依赖
-Hanbing 的普通模型十种对抗攻击。
-Yinuo 的 SABRE 十种攻击、BPDA+EOT、对抗消融。
-三模型完整主表和完整项目结论依赖这两位的结果。
+Update the three-model table and conclusions after standard-model results arrive. Adaptive runs and ablations retain their own protocol and should be summarized separately.
