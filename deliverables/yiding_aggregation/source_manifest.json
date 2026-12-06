@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "models": 3,
+  "common_attack_records": 30000,
+  "source_commits": {
+    "standard": "2b5c34190a81f32fe38475d696de5d226e74eb7c",
+    "adversarial_training": "1d773c59d90b822057295f3e48834f266b3ce382",
+    "SABRE": "9761a76a87ef311665bf8f2c7f967659621d8ae3"
+  },
+  "checks": [
+    "shared protocol",
+    "seeded sample selection",
+    "class-label agreement",
+    "record coverage and correctness flags",
+    "recorded perturbation distances",
+    "summary arithmetic",
+    "standard delivery SHA256 manifest"
+  ],
+  "remaining_verification": "Complete BPDA backward implementation review",
+  "full_test_clean": "Reported by model owners"
+}
