@@ -8,11 +8,13 @@ My responsibility was to build the shared evaluator and aggregate the results. W
 
 The model owners submit both summary and per-image outcomes. I check configuration hashes, sample coverage, class labels and correctness flags, then recompute the scores. An image counts toward the across-attack robust accuracy only if it is correct on its clean input and under every evaluated attack.
 
-Shared results for the two delivered models
+Shared results for all three models
 
-We now have shared-protocol results for the adversarially trained model and SABRE. On the common subset, their clean accuracies are eighty point three and ninety-three point two percent. Under PGD, SABRE appears substantially stronger. Under AutoAttack, the ordering reverses, with fifty-four point eight percent for adversarial training and twenty-four point six percent for SABRE. Combining all ten attacks gives fifty-four point six and twenty-four point two percent.
+We now have all three model submissions. On normal images, the standard model and SABRE achieve about ninety-three percent accuracy, while adversarial training achieves about eighty percent. Under the combined attack suite, the standard model has zero percent surviving accuracy, SABRE has twenty-four point two percent, and adversarial training has fifty-four point six percent.
 
-The worst-case gap is thirty point four percentage points in favor of the adversarially trained model. These classifiers also differ in their training checkpoints and learned components, so the comparison describes the delivered systems. The standard-model adversarial row still needs its owner's result files.
+SABRE therefore improves the recorded worst-case result relative to the standard checkpoint, while the adversarially trained model performs best under this attack suite. The checkpoints also differ in training, so we interpret this as a system-level comparison.
+
+A major observation is that PGD and AutoAttack reverse the ordering of SABRE and adversarial training. We therefore retain the strongest observed failures across the suite when combining results.
 
 Attack configuration and adaptive evaluation
 
@@ -28,8 +30,8 @@ The plot uses the same one-thousand-image subset as the attacks. The full-test t
 Can we claim SABRE is robust because PGD and BPDA plus EOT leave high accuracy?
 The strongest recorded attacks reduce its accuracy substantially. The adaptive implementation also needs gradient-path verification before supporting such a claim.
 
-What is still needed for the three-model conclusion?
-Hanbing's standard-model ten-attack run, plus the model-owner review of adaptive implementation details.
+What remains to verify?
+The model owners should confirm implementation descriptions, especially the complete BPDA backward path. All three common-attack result files have been delivered and aggregated.
 
 Did Yiding rerun the models?
 My work validates and aggregates the recorded results. Model owners run the model experiments.
